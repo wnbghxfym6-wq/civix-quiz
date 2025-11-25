@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Civix – Policy Alignment{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Welcome to the Civix Alignment Test</h2>
+    <p>
+        Answer 10 policy-based questions using the 1–5 selector
+        from <strong>Strongly Disagree</strong> to <strong>Strongly Agree</strong>.
+    </p>
+    <p>
+        On the next screen, we’ll show which fictional candidate your views
+        line up with most.
+    </p>
+
+    <a href="{{ url_for('survey') }}" class="btn primary">Start Survey</a>
+</section>
+{% endblock %}

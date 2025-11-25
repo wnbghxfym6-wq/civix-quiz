@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Civix – Your Match</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="page page-results">
+<body class="page page-home">
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <div class="top-bar-left">
+                <img src="{{ url_for('static', filename='img/civix-logo.png') }}"
+                     alt="Civix logo"
+                     class="top-logo">
+            </div>
+
+            <nav class="app-nav">
+                <a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('survey') }}" class="nav-link {% if request.endpoint == 'survey' %}active{% endif %}">Survey</a>
+                <a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">About</a>
+                <a href="{{ url_for('contact') }}" class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}">Contact</a>
+            </nav>
+
+            <button class="top-menu-btn" type="button" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="card">
+            <h2>Your Best Match</h2>
+            <p class="highlight">
+                You align most with <strong>{{ best_match }}</strong>
+                with an estimated <strong>{{ match_percent }}% match</strong>.
+            </p>
+        </section>
+
+        <section class="card">
+            <h3>How You Compare to All Candidates</h3>
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Score</th>
+                        <th>Relative Match</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, score in scores %}
+                        <tr {% if name == best_match %}class="best-row"{% endif %}>
+                            <td>{{ name }}</td>
+                            <td>{{ score }}</td>
+                            <td>
+                                {% set max_score = (questions|length) * 5 %}
+                                {{ (score / max_score * 100) | round(1) }}%
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h3>What’s Next?</h3>
+            <p>
+                This is a simplified demo. In a real Civix version, 
+                each candidate would be tied to real policy positions, 
+                and you’d be able to drill down and see exactly 
+                <em>where</em> you match or differ.
+            </p>
+            <a href="{{ url_for('home') }}" class="btn">Back to Home</a>
+        </section>
+    </main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const menuBtn = document.querySelector(".top-menu-btn");
+    const appNav = document.querySelector(".app-nav");
+
+    if (menuBtn && appNav) {
+        menuBtn.addEventListener("click", () => {
+            appNav.classList.toggle("open");
+        });
+    }
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.querySelector(".mobile-menu-btn");
+    const menu = document.querySelector("#mobile-nav");
+
+    if (btn && menu) {
+        btn.addEventListener("click", () => {
+            menu.classList.toggle("hidden");
+        });
+    }
+});
+</script>
+
+</body>
+</html>

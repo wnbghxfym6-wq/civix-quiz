@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Civix – Policy Survey{% endblock %}
+
+{% block content %}
+<form method="POST" class="card survey-form">
+    <p class="survey-intro">
+        Choose a value for each statement from
+        <strong>1 (Strongly Disagree)</strong> to
+        <strong>5 (Strongly Agree)</strong>.
+    </p>
+
+    {% for q in questions %}
+        <div class="question-block">
+            <label class="question-text">
+                {{ loop.index }}. {{ q.text }}
+            </label>
+
+            <div class="choice-row" data-question="{{ q.id }}">
+                <input type="hidden" name="q{{ q.id }}" id="q{{ q.id }}" value="3">
+
+                <button type="button" class="choice-box" data-value="1">1</button>
+                <button type="button" class="choice-box" data-value="2">2</button>
+                <button type="button" class="choice-box" data-value="3">3</button>
+                <button type="button" class="choice-box" data-value="4">4</button>
+                <button type="button" class="choice-box" data-value="5">5</button>
+            </div>
+        </div>
+    {% endfor %}
+
+    <button type="submit" class="btn primary">See My Match</button>
+</form>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".choice-row").forEach(row => {
+        const hiddenInput = row.querySelector("input[type='hidden']");
+        row.querySelectorAll(".choice-box").forEach(box => {
+            box.addEventListener("click", () => {
+                const val = box.dataset.value;
+                hiddenInput.value = val;
+                row.querySelectorAll(".choice-box")
+                    .forEach(b => b.classList.remove("active"));
+                box.classList.add("active");
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

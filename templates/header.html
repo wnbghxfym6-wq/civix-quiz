@@ -1,0 +1,49 @@
+<header class="top-bar">
+    <div class="top-bar-inner">
+
+        <!-- Logo -->
+        <div class="top-bar-left">
+            <img src="{{ url_for('static', filename='img/civix-logo.png') }}"
+                 alt="Civix Logo"
+                 class="top-logo">
+        </div>
+
+        <!-- Search bar in the middle -->
+        <div class="top-search">
+            <form action="#" method="GET" class="top-search-form">
+                <input type="text"
+                       name="q"
+                       class="top-search-input"
+                       placeholder="Search offices, races, or representatives">
+            </form>
+        </div>
+
+        <!-- Desktop nav / mobile dropdown -->
+        <nav class="app-nav" id="mainNav">
+            <a href="{{ url_for('home') }}"
+               class="nav-link {% if active_page == 'home' %}active{% endif %}">
+                Home
+            </a>
+            <a href="{{ url_for('survey') }}"
+               class="nav-link {% if active_page == 'survey' %}active{% endif %}">
+                Survey
+            </a>
+            <a href="{{ url_for('about') }}"
+               class="nav-link {% if active_page == 'about' %}active{% endif %}">
+                About
+            </a>
+            <a href="{{ url_for('contact') }}"
+               class="nav-link {% if active_page == 'contact' %}active{% endif %}">
+                Contact
+            </a>
+        </nav>
+
+        <!-- Hamburger -->
+        <button class="top-menu-btn" id="menuToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</header>
