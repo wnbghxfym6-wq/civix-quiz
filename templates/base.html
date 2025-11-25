@@ -8,13 +8,56 @@
 
 <body class="page">
 
-    <!-- Unified Header -->
     {% include "header.html" %}
 
-    <!-- Page Content -->
     <main class="content">
         {% block content %}{% endblock %}
     </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <div class="footer-brand">
+                    <span class="footer-logo-dot"></span>
+                    <span class="footer-title">Civix</span>
+                </div>
+                <p class="footer-text">
+                    Tools for understanding how local and state government actually works.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Explore</h4>
+                    <a href="{{ url_for('home') }}">Home</a>
+                    <a href="{{ url_for('survey') }}">Survey</a>
+                    <a href="{{ url_for('about') }}">About</a>
+                    <a href="{{ url_for('contact') }}">Contact</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <a href="#">
+                        <span class="footer-icon">📧</span>
+                        Email
+                    </a>
+                    <a href="#">
+                        <span class="footer-icon">💬</span>
+                        Feedback
+                    </a>
+                    <a href="#">
+                        <span class="footer-icon">📌</span>
+                        Roadmap
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2025 Civix. Prototype for civic engagement tools.</span>
+        </div>
+    </footer>
 
     <!-- Mobile Nav Script -->
     <script>
@@ -32,3 +75,4 @@
 
 </body>
 </html>
+

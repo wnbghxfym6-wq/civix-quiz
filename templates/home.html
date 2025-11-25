@@ -1,19 +1,28 @@
 {% extends "base.html" %}
-
-{% block title %}Civix – Policy Alignment{% endblock %}
+{% block title %}Civix – Home{% endblock %}
 
 {% block content %}
-<section class="card">
-    <h2>Welcome to the Civix Alignment Test</h2>
+<div class="card">
+    <h1>Welcome to Civix</h1>
     <p>
-        Answer 10 policy-based questions using the 1–5 selector
-        from <strong>Strongly Disagree</strong> to <strong>Strongly Agree</strong>.
-    </p>
-    <p>
-        On the next screen, we’ll show which fictional candidate your views
-        line up with most.
+        Civix is designed to help people understand the structure of local and state government
+        through simple, modern, and intuitive tools. Whether you're preparing to vote, researching
+        a topic, or just curious how your community works, Civix provides clear pathways to explore
+        your civic environment.
     </p>
 
-    <a href="{{ url_for('survey') }}" class="btn primary">Start Survey</a>
-</section>
+    <h2>What You Can Do</h2>
+    <p>
+        Explore how different political perspectives connect with various civic roles. Compare your
+        values to leadership styles, learn how positions function, and discover how everyday decisions
+        are influenced by elected officials.
+    </p>
+
+    <h2>Why Civics Matter</h2>
+    <p>
+        Every community is shaped by dozens of elected roles that often operate behind the scenes.
+        Civix introduces these positions in a clean, understandable way so that civic information feels
+        accessible—not overwhelming.
+    </p>
+</div>
 {% endblock %}

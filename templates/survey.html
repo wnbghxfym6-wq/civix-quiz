@@ -1,32 +1,50 @@
 {% extends "base.html" %}
-
 {% block title %}Civix – Policy Survey{% endblock %}
 
 {% block content %}
-<form method="POST" class="card survey-form">
+<div class="card">
+    <h1>Policy Alignment Survey</h1>
     <p class="survey-intro">
-        Choose a value for each statement from
-        <strong>1 (Strongly Disagree)</strong> to
-        <strong>5 (Strongly Agree)</strong>.
+        This short survey helps you visualize your general policy outlook. Rate each statement from
+        <strong>1 (Strongly Disagree)</strong> to <strong>5 (Strongly Agree)</strong>. Your answers
+        are compared to predefined profiles to generate a broad alignment match.
     </p>
+</div>
 
-    {% for q in questions %}
-        <div class="question-block">
-            <label class="question-text">
-                {{ loop.index }}. {{ q.text }}
-            </label>
+<form method="POST" class="survey-form">
 
-            <div class="choice-row" data-question="{{ q.id }}">
-                <input type="hidden" name="q{{ q.id }}" id="q{{ q.id }}" value="3">
-
-                <button type="button" class="choice-box" data-value="1">1</button>
-                <button type="button" class="choice-box" data-value="2">2</button>
-                <button type="button" class="choice-box" data-value="3">3</button>
-                <button type="button" class="choice-box" data-value="4">4</button>
-                <button type="button" class="choice-box" data-value="5">5</button>
-            </div>
+    <div class="survey-top-row">
+        <div class="survey-scale-legend">
+            <span class="survey-scale-pill">1</span> <span>Strongly Disagree</span>
+            <span class="survey-scale-pill">3</span> <span>Neutral</span>
+            <span class="survey-scale-pill">5</span> <span>Strongly Agree</span>
         </div>
-    {% endfor %}
+        <div class="survey-meta">
+            <span>10 questions</span>
+            <span>~ 2 minutes</span>
+        </div>
+    </div>
+
+    <div class="survey-questions">
+        {% for q in questions %}
+            <div class="question-block">
+                <label class="question-text">
+                    <span class="question-number">{{ loop.index }}</span>
+                    <span class="question-body">{{ q.text }}</span>
+                </label>
+
+                <div class="choice-row" data-question="{{ q.id }}">
+                    <input type="hidden" name="q{{ q.id }}" id="q{{ q.id }}" value="3">
+
+                    <button type="button" class="choice-box" data-value="1">1</button>
+                    <button type="button" class="choice-box" data-value="2">2</button>
+                    <button type="button" class="choice-box" data-value="3">3</button>
+                    <button type="button" class="choice-box" data-value="4">4</button>
+                    <button type="button" class="choice-box" data-value="5">5</button>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
 
     <button type="submit" class="btn primary">See My Match</button>
 </form>
@@ -39,8 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
             box.addEventListener("click", () => {
                 const val = box.dataset.value;
                 hiddenInput.value = val;
-                row.querySelectorAll(".choice-box")
-                    .forEach(b => b.classList.remove("active"));
+                row.querySelectorAll(".choice-box").forEach(b => b.classList.remove("active"));
                 box.classList.add("active");
             });
         });
